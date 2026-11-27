@@ -398,6 +398,7 @@ function SearchSubmit({
         aria-label="Search"
         data-testid="search-submit"
         onClick={(e) => {
+          track("search_click", { type });
           track("redirect_attempt", { provider: "kayak", type });
           // A modified click (cmd, ctrl, shift, middle button) opens KAYAK
           // elsewhere and leaves this page where it is, so it must not start a

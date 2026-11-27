@@ -7,6 +7,7 @@
  * manager can subscribe without importing this module.
  *
  * Event catalogue (kept in one place so provider dashboards stay in sync):
+ *   - search_click            visitor clicked a valid hotel/flight Search button (ads conversion trigger)
  *   - redirect_attempt        primary partner URL built successfully
  *   - redirect_success        user actually navigated to the partner (window.location.replace fired)
  *   - redirect_build_failed   zod / builder error, includes the failing param path
@@ -15,6 +16,7 @@
  */
 
 export type AnalyticsEvent =
+  | "search_click"
   | "redirect_attempt"
   | "redirect_success"
   | "redirect_build_failed"
