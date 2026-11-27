@@ -135,6 +135,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);" +
           "})(window,document,'script','dataLayer','GTM-KFZJ35X4');",
       },
+      {
+        // Second GTM container (GTM-MD3JSC33) for Google Ads tracking. Shares
+        // window.dataLayer with the container above, so it can trigger on the
+        // `search_click` event pushed from the hotel/flight Search button.
+        children:
+          "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':" +
+          "new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0]," +
+          "j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=" +
+          "'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);" +
+          "})(window,document,'script','dataLayer','GTM-MD3JSC33');",
+      },
       { src: "https://www.googletagmanager.com/gtag/js?id=G-LP9NQXSKWR", async: true },
       {
         // Initializes window.dataLayer, which src/lib/analytics.ts's track()
@@ -195,6 +206,15 @@ function RootShell({ children }: { children: ReactNode }) {
             width="0"
             style={{ display: "none", visibility: "hidden" }}
             title="gtm"
+          />
+        </noscript>
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-MD3JSC33"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="gtm-ads"
           />
         </noscript>
         {/* Meta Pixel's no-JS fallback, the counterpart to the pixel script in
